@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartCalc Dukaan</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #f4f6f8; color: #111; }
+    .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    h1 { font-size: 20px; margin: 0 0 12px; }
+    label { display: block; font-size: 13px; margin-top: 8px; color: #444; }
+    input, select, button { width: 100%; padding: 10px; margin-top: 4px; border-radius: 8px; border: 1px solid #ccc; font-size: 15px; box-sizing: border-box; }
+    button { background: #16a34a; color: #fff; border: none; font-weight: 600; margin-top: 12px; }
+    .out { margin-top: 10px; font-weight: 600; color: #0f5132; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>SmartCalc Dukaan</h1>
+    <label>Rate (₹ per kg)</label>
+    <input id="rate" type="number" value="100" />
+    <label>Weight (grams)</label>
+    <input id="grams" type="number" value="250" />
+    <label>GST (%)</label>
+    <select id="gst">
+      <option value="0">0%</option>
+      <option value="5">5%</option>
+      <option value="12">12%</option>
+      <option value="18" selected>18%</option>
+    </select>
+    <button onclick="calc()">Calculate</button>
+    <div class="out" id="result">Total: ₹29.50</div>
+  </div>
+  <script>
+    function calc() {
+      const rate = parseFloat(document.getElementById('rate').value) || 0;
+      const grams = parseFloat(document.getElementById('grams').value) || 0;
+      const gst = parseFloat(document.getElementById('gst').value) || 0;
+      const base = (rate * grams) / 1000;
+      const total = base + (base * gst) / 100;
+      document.getElementById('result').textContent = `Base: ₹${base.toFixed(2)} | Total: ₹${total.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
