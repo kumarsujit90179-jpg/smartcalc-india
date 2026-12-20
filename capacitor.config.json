@@ -1,0 +1,6 @@
+{
+  "appId": "com.yourname.dukaancalc",
+  "appName": "SmartCalc Dukaan",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
